@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
-import { Dialog, DialogContent, Button, Field, ChoiceChip, inputCls, toast } from '@/components/ui';
+import { Dialog, DialogContent, Button, DateTimePicker, Field, ChoiceChip, inputCls, toast } from '@/components/ui';
 import { useUi } from '@/stores/uiStore';
 import { useEvents } from '@/stores/eventStore';
 import { useActivity } from '@/stores/activityStore';
@@ -46,6 +46,7 @@ function Body({ existing, onDone }: { existing?: WeddingEvent; onDone: () => voi
     defaultValues: { kind: existing?.kind ?? 'mehndi', title: existing?.title ?? '', date: existing ? toLocalInput(existing.date) : '2027-02-12T19:00', venue: existing?.venue ?? '', capacity: existing?.capacity ?? 100 },
   });
   const kind = watch('kind');
+  const date = watch('date');
 
   const submit = handleSubmit((x) => {
     const payload = { ...x, date: new Date(x.date).toISOString() };
@@ -61,7 +62,7 @@ function Body({ existing, onDone }: { existing?: WeddingEvent; onDone: () => voi
       </Field>
       <Field label={t('form.eventTitle')} error={errors.title?.message} htmlFor="e-title"><input id="e-title" className={inputCls} {...register('title')} /></Field>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t('form.date')} error={errors.date?.message} htmlFor="e-date"><input id="e-date" type="datetime-local" dir="ltr" className={inputCls} {...register('date')} /></Field>
+        <Field label={t('form.date')} error={errors.date?.message} htmlFor="e-date"><DateTimePicker id="e-date" value={date} onChange={(v) => setValue('date', v, { shouldValidate: true })} /></Field>
         <Field label={t('form.capacity')} error={errors.capacity?.message} htmlFor="e-cap"><input id="e-cap" type="number" min={1} className={inputCls} {...register('capacity', { valueAsNumber: true })} /></Field>
       </div>
       <Field label={t('form.venue')} error={errors.venue?.message} htmlFor="e-venue"><input id="e-venue" className={inputCls} {...register('venue')} /></Field>

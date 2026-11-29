@@ -1,11 +1,12 @@
 import { useUi } from '@/stores/uiStore';
+import { haptic } from '@/lib/haptics';
 
 let ctx: AudioContext | undefined;
 
 /** Soft two-note chime plus a short vibration. Off when the user turned feedback off in Settings. */
 export function successFeedback() {
   if (!useUi.getState().feedback) return;
-  try { navigator.vibrate?.(40); } catch { /* not supported */ }
+  haptic('success');
   try {
     ctx ??= new AudioContext();
     const t0 = ctx.currentTime;

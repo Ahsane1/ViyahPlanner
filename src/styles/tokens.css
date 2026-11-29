@@ -24,9 +24,19 @@
   --color-terracotta-100: #F5E1DE;
   --color-terracotta-600: #B5564E;
 
+  /* Card palettes: mist and pearl (blue-grey and blush-white), champagne for pearl-frame gilding */
+  --color-mist-300: #BCCDC8;
+  --color-mist-500: #8FA9A3;
+  --color-mist-700: #4F6B66;
+  --color-pearl-100: #F7EDEA;
+  --color-pearl-300: #EBD3D0;
+  --color-champagne-400: #D4B98A;
+  --color-champagne-600: #A98B54;
+
   /* Type */
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-script: "Snell Roundhand", "Apple Chancery", "Segoe Script", "Brush Script MT", cursive;
   --font-urdu-display: "Noto Nastaliq Urdu", serif;
   --font-urdu-ui: "Noto Naskh Arabic Variable", "Noto Naskh Arabic", serif;
 

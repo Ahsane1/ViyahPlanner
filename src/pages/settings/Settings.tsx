@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DownloadSimple, ArrowCounterClockwise, Lock } from '@phosphor-icons/react';
-import { Button, ChoiceChip, ConfirmDialog, Field, Switch, inputCls, toast } from '@/components/ui';
+import { Button, ChoiceChip, ConfirmDialog, DatePicker, Field, Switch, inputCls, toast } from '@/components/ui';
 import { useUi } from '@/stores/uiStore';
 import { useWedding } from '@/stores/weddingStore';
 import { useGuests } from '@/stores/guestStore';
@@ -46,7 +46,7 @@ export default function Settings() {
           <Field label={t('inv.bride')} htmlFor="s-bride"><input id="s-bride" disabled={!canEdit} className={inputCls} value={w.bride} onChange={(e) => w.update({ bride: e.target.value })} /></Field>
           <Field label={t('inv.groom')} htmlFor="s-groom"><input id="s-groom" disabled={!canEdit} className={inputCls} value={w.groom} onChange={(e) => w.update({ groom: e.target.value })} /></Field>
         </div>
-        <Field label={t('inv.deadline')} htmlFor="s-dead"><input id="s-dead" type="date" dir="ltr" disabled={!canEdit} className={`${inputCls} max-w-48`} value={w.deadline} onChange={(e) => w.update({ deadline: e.target.value })} /></Field>
+        <Field label={t('inv.deadline')} htmlFor="s-dead"><DatePicker id="s-dead" disabled={!canEdit} className="max-w-56" value={w.deadline} onChange={(iso) => w.update({ deadline: iso })} /></Field>
         <p className="text-xs text-ink-soft">{t('inv.autosave')} {t('set.cardNote')}</p>
       </Section>
 

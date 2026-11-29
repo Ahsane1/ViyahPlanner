@@ -5,8 +5,8 @@ import { Link as LinkIcon, QrCode, ArrowSquareOut, WhatsappLogo, Check, BellRing
 import { Link } from 'react-router-dom';
 import { Printer } from '@phosphor-icons/react';
 import { useActivity } from '@/stores/activityStore';
-import { Button, Field, ChoiceChip, inputCls, toast } from '@/components/ui';
-import { InvitationCard } from '@/components/shared/InvitationCard';
+import { Button, Field, ChoiceChip, DatePicker, inputCls, toast } from '@/components/ui';
+import { CardDesigner } from './CardDesigner';
 import { QrDialog } from '@/components/shared/QrDialog';
 import { useWedding } from '@/stores/weddingStore';
 import { useGuests } from '@/stores/guestStore';
@@ -17,41 +17,28 @@ import { linkFor, tokenFor, waShare } from '@/lib/invite';
 import { eventLabel } from '@/lib/events';
 import { formatDate, timeAgo } from '@/lib/format';
 import { cn } from '@/lib/utils';
-import type { CardTheme, Guest } from '@/types';
+import type { Guest } from '@/types';
 
 const tab = 'border-b-2 border-transparent px-1 pb-3 text-sm text-ink-soft transition-colors data-[state=active]:border-gold-500 data-[state=active]:text-ink hover:text-ink';
 
 function DesignTab() {
   const { t } = useTranslation();
   const w = useWedding();
-  const can = useSession((s) => s.can)('settings');
-  const dis = !can;
+  // Subscribe to the values themselves. Selecting the `can` function never changes, so the tab would not update when the user or permissions did.
+  const allowed = useSession((s) => s.user.role === 'owner' || s.coPermissions.settings);
+  const dis = !allowed;
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr]">
-      <div className="space-y-5">
-        {dis && <p className="rounded-(--radius-control) bg-gold-100 px-3 py-2 text-sm text-gold-700">{t('inv.ownerOnly')}</p>}
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={t('inv.bride')} htmlFor="w-bride"><input id="w-bride" disabled={dis} className={inputCls} value={w.bride} onChange={(e) => w.update({ bride: e.target.value })} /></Field>
-          <Field label={t('inv.groom')} htmlFor="w-groom"><input id="w-groom" disabled={dis} className={inputCls} value={w.groom} onChange={(e) => w.update({ groom: e.target.value })} /></Field>
-        </div>
+    <div className="space-y-10">
+      {dis && <p className="rounded-(--radius-control) bg-gold-100 px-3 py-2 text-sm text-gold-700">{t('inv.ownerOnly')}</p>}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label={t('inv.bride')} htmlFor="w-bride"><input id="w-bride" disabled={dis} className={inputCls} value={w.bride} onChange={(e) => w.update({ bride: e.target.value })} /></Field>
+        <Field label={t('inv.groom')} htmlFor="w-groom"><input id="w-groom" disabled={dis} className={inputCls} value={w.groom} onChange={(e) => w.update({ groom: e.target.value })} /></Field>
         <Field label={t('inv.messageEn')} htmlFor="w-en"><textarea id="w-en" rows={3} disabled={dis} className={cn(inputCls, 'h-auto py-2')} value={w.message.en} onChange={(e) => w.update({ message: { ...w.message, en: e.target.value } })} /></Field>
         <Field label={t('inv.messageUr')} htmlFor="w-ur"><textarea id="w-ur" rows={3} dir="rtl" disabled={dis} className={cn(inputCls, 'h-auto py-2')} value={w.message.ur} onChange={(e) => w.update({ message: { ...w.message, ur: e.target.value } })} /></Field>
-        <Field label={t('inv.deadline')} htmlFor="w-dead"><input id="w-dead" type="date" dir="ltr" disabled={dis} className={cn(inputCls, 'max-w-48')} value={w.deadline} onChange={(e) => w.update({ deadline: e.target.value })} /></Field>
-        <Field label={t('inv.theme')}>
-          <div className="flex flex-wrap gap-2">
-            {(['sage', 'blush', 'ink'] as CardTheme[]).map((x) => (
-              <ChoiceChip key={x} type="radio" name="theme" checked={w.theme === x} onChange={() => !dis && w.update({ theme: x })}>
-                {t(`inv.theme${x[0].toUpperCase()}${x.slice(1)}`)}
-              </ChoiceChip>
-            ))}
-          </div>
-        </Field>
-        <p className="text-xs text-ink-soft">{t('inv.autosave')}</p>
+        <Field label={t('inv.deadline')} htmlFor="w-dead"><DatePicker id="w-dead" disabled={dis} value={w.deadline} onChange={(iso) => w.update({ deadline: iso })} /></Field>
       </div>
-      <div>
-        <p className="eyebrow mb-3 !font-sans">{t('inv.preview')}</p>
-        <InvitationCard guestName="Nasir Ahmed Chaudhry" compact />
-      </div>
+      <CardDesigner disabled={dis} />
+      <p className="text-xs text-ink-soft">{t('inv.autosave')}</p>
     </div>
   );
 }
