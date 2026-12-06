@@ -1,0 +1,63 @@
+/* Design tokens. Change values here only; never hard-code colours in components. */
+@theme {
+  /* Neutrals */
+  --color-ivory: #F7F6F0;
+  --color-paper: #FFFFFF;
+  --color-ink: #343C35;
+  --color-ink-soft: #5B655D;
+  --color-line: #E3E1D6;
+
+  /* Sage */
+  --color-sage-100: #E6EBE1;
+  --color-sage-300: #A9B9A0;
+  --color-sage-500: #71856D;
+  --color-sage-600: #5E7259;   /* fills with white text: 5.2:1 */
+  --color-sage-700: #4B5D47;
+
+  /* Accents */
+  --color-rose-100: #F6E4E5;
+  --color-rose-400: #D89A9E;
+  --color-blush-200: #F4C9B9;
+  --color-gold-100: #F1E8D6;
+  --color-gold-500: #B08D57;   /* rules and icons only */
+  --color-gold-700: #8A6D3B;   /* gold text on ivory */
+  --color-terracotta-100: #F5E1DE;
+  --color-terracotta-600: #B5564E;
+
+  /* Card palettes: mist and pearl (blue-grey and blush-white), champagne for pearl-frame gilding */
+  --color-mist-300: #BCCDC8;
+  --color-mist-500: #8FA9A3;
+  --color-mist-700: #4F6B66;
+  --color-pearl-100: #F7EDEA;
+  --color-pearl-300: #EBD3D0;
+  --color-champagne-400: #D4B98A;
+  --color-champagne-600: #A98B54;
+
+  /* Type */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-script: "Snell Roundhand", "Apple Chancery", "Segoe Script", "Brush Script MT", cursive;
+  --font-urdu-display: "Noto Nastaliq Urdu", serif;
+  --font-urdu-ui: "Noto Naskh Arabic Variable", "Noto Naskh Arabic", serif;
+
+  /* Shape and motion */
+  --radius-card: 6px;
+  --radius-control: 4px;
+  --shadow-soft: 0 1px 2px rgb(52 60 53 / 0.06), 0 8px 24px -12px rgb(52 60 53 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(52 60 53 / 0.08), 0 20px 40px -20px rgb(52 60 53 / 0.28);
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-in: fade-in 280ms var(--ease-calm);
+  --animate-dialog-in: dialog-in 280ms var(--ease-calm);
+  --animate-drawer-in: drawer-in 280ms var(--ease-calm);
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dialog-in {
+  from { opacity: 0; scale: 0.97; }
+  to   { opacity: 1; scale: 1; }
+}
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes drawer-in-rtl { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
